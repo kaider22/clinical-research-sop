@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaider22.github.io/clinical-research-sop/sitemap.xml
