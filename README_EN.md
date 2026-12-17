@@ -6,7 +6,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Workflow](https://img.shields.io/badge/SOP-P01%20to%20P12-emerald.svg)](sop/12-stage-clinical-sop.md)
+[![Skills](https://img.shields.io/badge/Skills-12%20Core%20Modules-teal.svg)](#core-skills-skills)
 [![Compatible](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20CLI%20%7C%20Cursor%20%7C%20WorkBuddy-orange.svg)](#quick-start)
+
+> **Online Interactive Entry Points**:
+> - 📋 **GitHub Pages Interactive Checklist (P01–P12 SOP & 5 Reporting Guidelines)**: [https://kaider22.github.io/clinical-research-sop/](https://kaider22.github.io/clinical-research-sop/)
+> - 🧰 **Free Online Clinical Research Toolkit**: [https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)
+> - 🏛️ **Brand Entity**: Maintained by **TongXue MedResearch（仝学科研）** ([https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/)), an independent clinical research methodology entity.
 
 ---
 
@@ -15,8 +21,8 @@
 Most general-purpose AI research templates stop at ad-hoc prompts. Clinical research demands strict epidemiological structure, reproducible biostatistics, reporting guideline compliance (CONSORT, STROBE, TRIPOD, CARE), and zero-fabrication traceability.
 
 This repository packages:
-1. A standardized **12-Stage Clinical Research SOP (P01–P12)** ([`sop/12-stage-clinical-sop.md`](sop/12-stage-clinical-sop.md)).
-2. **10 modular AI Agent Skills** ([`skills/`](skills/)) compatible with **Claude Code**, **Codex CLI**, **Cursor**, and **WorkBuddy**.
+1. A standardized **12-Stage Clinical Research SOP (P01–P12)** ([`sop/12-stage-clinical-sop.md`](sop/12-stage-clinical-sop.md)) and an interactive web checklist ([GitHub Pages](https://kaider22.github.io/clinical-research-sop/)).
+2. **12 modular AI Agent Skills** ([`skills/`](skills/)) compatible with **Claude Code**, **Codex CLI**, **Cursor**, and **WorkBuddy**.
 3. **4 runnable Python biostatistics & bioinformatics pipelines** with **4 de-identified synthetic datasets** ([`examples/`](examples/)) so you can verify every calculation locally.
 4. A **Doubao Zero-Code Prompt Pack** ([`doubao-prompts/`](doubao-prompts/)) tailored for Chinese-speaking clinicians who prefer a no-terminal web interface.
 
@@ -29,10 +35,10 @@ This repository packages:
 | **P01** | Benchmark Paper Triage | Deconstruct design, endpoints, statistics, and limitations | `med-lit-triage` | `seed-paper-notes.md` |
 | **P02** | Literature Expansion & Gap Scan | Map current evidence and locate a genuine clinical gap | `med-topic-gap-finder` | `evidence-map.csv`, `gap-assessment.md` |
 | **P03** | Clinical Question Lock-in | Define a testable PICO/PECO question and feasibility scope | `med-topic-gap-finder` | `research-brief.md` |
-| **P04** | Protocol & Statistical Plan | Freeze eligibility criteria, endpoints, sample size, and tests | `med-topic-gap-finder` | `protocol.md`, `analysis-plan.md` |
+| **P04** | Protocol & Statistical Plan | Freeze eligibility criteria, endpoints, sample size, and tests | `med-topic-gap-finder` / `med-sample-size-psm` | `protocol.md`, `analysis-plan.md` |
 | **P05** | De-identification & Data QC | Audit sample counts, units, outliers, and missingness rules | `med-table1-baseline` | `qc-report.md`, `data-manifest.csv` |
-| **P06** | Core Statistical / Omics Analysis | Generate Table 1, KM/Cox, ROC/DCA, or Bulk RNA-seq DEG | `med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` | `analysis-results/`, summary tables |
-| **P07** | Robustness & Bias Check | Run sensitivity, subgroup, confounding, and overfitting checks | `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` | `validation-report.md` |
+| **P06** | Core Statistical / Omics Analysis | Generate Table 1, KM/Cox, ROC/DCA, Meta-analysis, or Bulk RNA-seq DEG | `med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` / `med-meta-prisma` | `analysis-results/`, summary tables |
+| **P07** | Robustness & Bias Check | Run PSM, sensitivity, subgroup, confounding, and overfitting checks | `med-sample-size-psm` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` | `validation-report.md` |
 | **P08** | Result Freeze & Publication Figures | Lock final versions and render 300 DPI traceable figures | `med-pub-figure-polish` | `final-figures/`, `results-trace.csv` |
 | **P09** | Manuscript Drafting & Citation Audit | Draft IMRaD/CARE text with number-to-table traceability | `med-care-case-report` / `med-manuscript-self-review` | `manuscript-draft.md`, `references.bib` |
 | **P10** | Internal Mock Peer Review | Simulate strict reviewer critique and recompute key metrics | `med-manuscript-self-review` / `med-rebuttal-response` | `internal-review.md`, `revision-log.md` |
@@ -43,7 +49,7 @@ This repository packages:
 
 ## Core Skills (`skills/`)
 
-All 10 skills follow the standard `SKILL.md` specification and work seamlessly in **Claude Code**, **Codex CLI**, **Cursor**, and **WorkBuddy**:
+All 12 core skills follow the standard `SKILL.md` specification and work seamlessly in **Claude Code**, **Codex CLI**, **Cursor**, and **WorkBuddy**:
 
 | Skill | Purpose | Included Script |
 | :--- | :--- | :--- |
@@ -57,6 +63,8 @@ All 10 skills follow the standard `SKILL.md` specification and work seamlessly i
 | [`med-pub-figure-polish`](skills/med-pub-figure-polish/SKILL.md) | Publication-grade color palettes, typography, layout, and 300 DPI figure QA | — |
 | [`med-manuscript-self-review`](skills/med-manuscript-self-review/SKILL.md) | Pre-submission audit against STROBE/CONSORT/TRIPOD/CARE and internal consistency | — |
 | [`med-rebuttal-response`](skills/med-rebuttal-response/SKILL.md) | Point-by-point peer-review rebuttal matrix and polite academic response drafting | — |
+| `med-meta-prisma` | PRISMA 2020 systematic review & meta-analysis workflow, RoB assessment, heterogeneity | — |
+| `med-sample-size-psm` | Sample size / EPV estimation and Propensity Score Matching (PSM) confounding control | — |
 
 ---
 
@@ -119,6 +127,6 @@ python3 skills/med-bulk-rna-diff/scripts/run_bulk_diff.py \
 
 ---
 
-## License
+## License & Brand Entity
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE) by **TongXue MedResearch（仝学科研）**, an independent clinical research methodology brand entity ([https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/) | Online Tools: [https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)).

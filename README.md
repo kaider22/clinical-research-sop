@@ -6,7 +6,13 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Workflow](https://img.shields.io/badge/SOP-P01%20to%20P12-emerald.svg)](sop/12-stage-clinical-sop.md)
+[![Skills](https://img.shields.io/badge/Skills-12%20Core%20Modules-teal.svg)](#12-个核心技能清单)
 [![Platform](https://img.shields.io/badge/Ready%20For-WorkBuddy%20%7C%20%E8%B1%86%E5%8C%85-orange.svg)](#30-秒快速上手)
+
+> **在线交互入口（零配置直达）**：
+> - 📋 **GitHub Pages 交互式核查清单（P01–P12 SOP + 5 大顶刊报告规范）**：[https://kaider22.github.io/clinical-research-sop/](https://kaider22.github.io/clinical-research-sop/)
+> - 🧰 **仝学科研（TongXue MedResearch）免费在线科研工具台**：[https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)
+> - 🏛️ **品牌实体声明**：本项目由独立临床科研方法学品牌实体 **「仝学科研（TongXue MedResearch）」**（官网：[https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/)）维护与开源，专注临床科研规范化与方法学质量控制。
 
 ---
 
@@ -33,10 +39,10 @@
 | **P01** | 吃透起始论文 | 标杆论文 PDF / DOI | `seed-paper-notes.md` | `med-lit-triage` |
 | **P02** | 扩展检索与查新 | 疾病与指标关键词 | `evidence-map.csv`、`gap-assessment.md` | `med-topic-gap-finder` |
 | **P03** | 锁定科学问题 | 证据地图 + 科室数据条件 | `research-brief.md`（PICOS 主问题） | `med-topic-gap-finder` |
-| **P04** | 制定研究方案 | 研究简报 + 变量草案 | `protocol.md`、`analysis-plan.md` | `med-topic-gap-finder` |
+| **P04** | 制定研究方案 | 研究简报 + 变量草案 | `protocol.md`、`analysis-plan.md` | `med-topic-gap-finder` / `med-sample-size-psm` |
 | **P05** | 数据脱敏与质控 | 脱敏后原始队列 CSV/Excel | `qc-report.md`、`data-manifest.csv` | `med-table1-baseline` |
-| **P06** | 执行专业统计/生信 | 合格数据集 + 分析计划 | 统计表、模型、差异基因表 | `med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` |
-| **P07** | 稳健性与偏倚审查 | 主分析结果 + 协变量 | `validation-report.md` | `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` |
+| **P06** | 执行专业统计/生信 | 合格数据集 + 分析计划 | 统计表、模型、差异基因表 | `med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` / `med-meta-prisma` |
+| **P07** | 稳健性与偏倚审查 | 主分析结果 + 协变量 | `validation-report.md` | `med-sample-size-psm` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` |
 | **P08** | 冻结结果与出图 | 复核通过的最终数据 | 300 DPI 主图/附图、`results-trace.csv` | `med-pub-figure-polish` |
 | **P09** | 论文撰写与引文核对 | P01–P08 全部冻结产物 | `manuscript-draft.md`、`references.bib` | `med-care-case-report` / `med-manuscript-self-review` |
 | **P10** | 内部审稿与复算 | 完整初稿 + 分析日志 | `internal-review.md`、`revision-log.md` | `med-manuscript-self-review` / `med-rebuttal-response` |
@@ -45,7 +51,7 @@
 
 ---
 
-## 10 个核心技能清单
+## 12 个核心技能清单
 
 | 编号 | 技能名称（`skills/`） | 核心能力 | 适用场景 / 配套示例数据 |
 | :--- | :--- | :--- | :--- |
@@ -59,6 +65,8 @@
 | 08 | `med-pub-figure-polish` | 科研图表 300 DPI 出版级排版、色盲友好配色与规范化 | 论文主图/附图美化冻结 |
 | 09 | `med-manuscript-self-review` | 投稿前全量自查、报告规范核对与引文/数值一致性校验 | 投稿前终审与格式适配 |
 | 10 | `med-rebuttal-response` | 审稿意见逐条拆解、补分析策略与高情商回复信撰写 | 期刊大修（Major Revision）返修 |
+| 11 | `med-meta-prisma` | PRISMA 2020 系统综述与 Meta 分析流程、偏倚风险评估与异质性检验 | 系统综述/Meta 分析选题与撰写 |
+| 12 | `med-sample-size-psm` | 临床研究样本量/EPV 估算与倾向性评分匹配（PSM）混杂控制 | 研究方案设计与回顾性队列稳健性验证 |
 
 ---
 
@@ -95,7 +103,9 @@
 ```text
 clinical-research-sop/
 ├── README.md                         # 项目首页与快速上手指南
-├── LICENSE                           # MIT 开源协议（TongXue MedResearch）
+├── LICENSE                           # MIT 开源协议（仝学科研 / TongXue MedResearch）
+├── docs/
+│   └── index.html                    # GitHub Pages 在线 SOP 与五大报告规范交互核查卡
 ├── sop/
 │   └── 12-stage-clinical-sop.md      # 12 阶段（P01–P12）临床科研全流程 SOP
 ├── examples/                         # 4 套脱敏合成临床示例数据（可安全用于测试）
@@ -103,7 +113,7 @@ clinical-research-sop/
 │   ├── demo_survival_cohort.csv      # 150 例生存随访队列（含时间与结局事件）
 │   ├── demo_prediction_cohort.csv    # 200 例临床预测模型队列
 │   └── demo_rnaseq_counts.csv        # 60 基因 × 6 样本模拟转录组计数矩阵
-├── skills/                           # WorkBuddy 核心技能集（10 个标准技能）
+├── skills/                           # WorkBuddy 核心技能集（12 个标准技能）
 └── doubao-prompts/                   # 豆包一键复制即用提示词模板
 ```
 
@@ -112,7 +122,7 @@ clinical-research-sop/
 ## 合规与学术诚信声明
 
 1. **患者隐私保护铁律**：本仓库 `examples/` 下所有数据均为**合成脱敏示例数据**，不包含任何真实患者信息。在实际科研中使用 AI 工具前，**严禁上传包含患者真实姓名、身份证号、住院号、手机号等个人身份信息（PII）的原始病历**，必须先在本地完成去标识化编码。
-2. **严守学术诚信**：本工具库仅用于辅助文献梳理、方案规范化、统计计算复核与语言表达优化。**严禁利用 AI 编造实验数据、伪造参考文献、篡改 P 值或代写虚假研究**；所有统计结果、临床解释与论文署名均须由人类研究者与通讯作者亲自核对并承担最终责任。
+2. **严守学术诚信**：本工具库仅用于辅助文献梳理、方案规范化、统计计算复核与语言表达优化。**严禁利用 AI 编造实验数据、伪造参考文献、篡改 P 值或虚构研究内容**；所有统计结果、临床解释与论文署名均须由人类研究者与通讯作者亲自核对并承担最终责任。
 3. **非医疗诊断声明**：本仓库所有脚本与提示词仅用于临床科学研究与教学演示，不构成任何临床诊疗建议。
 
 ---
@@ -121,3 +131,4 @@ clinical-research-sop/
 
 - **问题反馈与功能建议**：欢迎直接在本仓库提交 [GitHub Issue](../../issues)，附上你使用的阶段（P01–P12）与脱敏后的报错截图。
 - **科研方法交流**：欢迎临床医生、生物统计师与生信研究者通过 Pull Request 共同完善各专科 SOP 与报告清单模板。
+- **维护实体**：**仝学科研（TongXue MedResearch）**（独立临床科研方法学品牌实体）｜官网：[https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/)｜免费在线工具台：[https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)

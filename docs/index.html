@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>临床医学科研 12 阶段 SOP 与国际报告规范核查卡 | 仝学科研（TongXue MedResearch）</title>
+  <meta name="description" content="仝学科研（TongXue MedResearch）开源临床医学科研 12 阶段标准化流程（P01–P12）及 PRISMA 2020、TRIPOD+AI、CLAIM 2024、STROBE-MR、PROBAST+AI 交互式核查清单。">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --border: #d1d5db;
+      --border-strong: #111827;
+      --accent: #0f4c81;
+      --accent-light: #f0f5fa;
+      --done: #065f46;
+      --done-bg: #ecfdf5;
+      --done-border: #6ee7b7;
+      --warn: #991b1b;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Georgia", "Noto Serif SC", "Songti SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .masthead {
+      border-bottom: 2px solid var(--border-strong);
+      padding: 36px 0 28px;
+      background: var(--bg);
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.25;
+      margin: 0 0 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .masthead-sub {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin: 0 0 22px;
+      max-width: 780px;
+    }
+
+    /* Sticky Status & Action Bar */
+    .status-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .status-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .counters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .counter-pill strong {
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0a365c;
+      border-color: #0a365c;
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* SOP Grid */
+    .sop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .sop-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sop-card:hover {
+      border-color: var(--ink);
+    }
+
+    .sop-card.is-checked {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .sop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sop-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .sop-card.is-checked .sop-badge {
+      background: var(--done);
+      border-color: var(--done);
+      color: #ffffff;
+    }
+
+    .sop-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--done);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sop-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .sop-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sop-meta code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface);
+      padding: 1px 5px;
+      border: 1px solid #e5e7eb;
+      color: var(--accent);
+    }
+
+    .sop-rule {
+      font-size: 12px;
+      color: var(--warn);
+      margin: 0;
+    }
+
+    /* Checklists */
+    .guideline-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .guideline-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .guideline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guideline-title-group h3 {
+      margin: 0 0 2px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guideline-title-group span {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .guideline-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guideline-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .checklist-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 20px;
+      border-bottom: 1px solid #f3f4f6;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item:hover {
+      background: var(--surface);
+    }
+
+    .checklist-item.is-checked {
+      background: var(--done-bg);
+    }
+
+    .checklist-item.is-checked .item-title {
+      color: var(--done);
+    }
+
+    .item-body {
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .item-detail {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Tools Callout */
+    .tools-callout {
+      margin: 44px 0 24px;
+      padding: 24px 28px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tools-callout h3 {
+      font-family: var(--font-serif);
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .tools-callout p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      border-top: 2px solid var(--border-strong);
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    @media print {
+      .status-bar,
+      .btn-reset-group,
+      .actions {
+        display: none !important;
+      }
+      .sop-card,
+      .guideline-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-kicker">TongXue MedResearch · Clinical Research Methodology</div>
+      <h1>临床医学科研 12 阶段 SOP 与国际报告规范核查卡</h1>
+      <p class="masthead-sub">
+        面向临床医生、住院医师与医学研究者的标准化科研质量控制工作台。支持逐项核查 <strong>P01–P12 全流程里程碑</strong> 与 <strong>五大国际顶刊报告/偏倚规范</strong>（本地自动保存进度，零数据上传）。
+      </p>
+    </div>
+  </header>
+
+  <div class="status-bar" role="region" aria-label="核查进度与快捷操作">
+    <div class="container status-inner">
+      <div class="counters">
+        <span class="counter-pill">SOP 阶段：<strong id="sop-count">0 / 12</strong></span>
+        <span class="counter-pill">规范条款：<strong id="guide-count">0 / 30</strong></span>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="reset-all-btn">一键重置全部勾选</button>
+        <a class="btn btn-primary" href="https://med.kaixinstudy.cn/tools" target="_blank" rel="noopener noreferrer">免费在线科研工具台 ↗</a>
+        <a class="btn" href="https://github.com/kaider22/clinical-research-sop" target="_blank" rel="noopener noreferrer">GitHub 开源库</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="section" aria-labelledby="sop-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="sop-heading">一、12 阶段临床科研标准化流程（P01–P12）</h2>
+        </div>
+        <p>点击任意卡片即可标记该阶段已核查</p>
+      </div>
+      <div class="sop-grid" id="sop-grid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="guide-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="guide-heading">二、五大国际报告规范与偏倚风险核查清单</h2>
+        </div>
+        <p>PRISMA 2020 · TRIPOD+AI · CLAIM 2024 · STROBE-MR · PROBAST+AI</p>
+      </div>
+      <div class="guideline-stack" id="guideline-stack"></div>
+    </section>
+
+    <section class="tools-callout" aria-label="免费在线科研工具台">
+      <div>
+        <h3>需要直接计算样本量、生成 Table 1 或核验生存/ROC 曲线？</h3>
+        <p>
+          <strong>仝学科研（TongXue MedResearch）</strong>提供零门槛免费在线临床科研工具台，无需配置本地编程环境即可辅助完成样本量估算、基线特征表、PSM 匹配与常见统计学核验。
+        </p>
+      </div>
+      <a class="btn btn-primary" href="https://med.kaixinstudy.cn/tools" target="_blank" rel="noopener noreferrer">前往免费在线科研工具台 ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>
+          <span class="footer-brand">仝学科研（TongXue MedResearch）</span>
+          <span> · 独立临床科研方法学开源项目实体</span>
+        </div>
+        <div>
+          <a href="https://med.kaixinstudy.cn/" target="_blank" rel="noopener noreferrer">官方网站</a> ·
+          <a href="https://med.kaixinstudy.cn/tools" target="_blank" rel="noopener noreferrer">免费在线工具台</a> ·
+          <a href="https://github.com/kaider22/clinical-research-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库（MIT License）</a>
+        </div>
+      </div>
+      <p class="footer-note">
+        学术诚信与隐私声明：本核查卡仅用于临床科研流程规范与报告质量自查，所有勾选状态仅保存在当前浏览器本地。严禁上传任何含患者个人身份信息（PII）的原始病历；所有统计结果、临床解释与论文署名均须由人类研究者与通讯作者亲自复核并承担最终责任。
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "tx_medresearch_sop_checklist_v1";
+
+      var SOP_STAGES = [
+        {
+          id: "P01",
+          title: "吃透起始论文",
+          desc: "拆解 1 篇标杆论文的研究设计、入排标准、主要终点、统计方法与局限性。",
+          deliverable: "seed-paper-notes.md",
+          skill: "med-lit-triage",
+          rule: "红线：逐项核对原文页码与表号，严禁基于摘要脑补未报告数据。"
+        },
+        {
+          id: "P02",
+          title: "扩展检索与查新",
+          desc: "检索近 5 年同类研究、阴性/相反结论及在研临床试验，绘制证据地图。",
+          deliverable: "evidence-map.csv / gap-assessment.md",
+          skill: "med-topic-gap-finder",
+          rule: "红线：所有立题引文必须在 PubMed / ClinicalTrials 实名核验真实 PMID。"
+        },
+        {
+          id: "P03",
+          title: "锁定临床科学问题",
+          desc: "结合科室真实样本量与随访条件，用 PICOS 框架收口 1 个可检验的主问题。",
+          deliverable: "research-brief.md",
+          skill: "med-topic-gap-finder",
+          rule: "红线：回顾性队列仅能检验关联或预测，禁止先抓数据再凑假设（HARKing）。"
+        },
+        {
+          id: "P04",
+          title: "制定研究方案与样本量",
+          desc: "冻结入排标准、主次终点、样本量/EPV 依据、缺失值处理与统计分析计划。",
+          deliverable: "protocol.md / analysis-plan.md",
+          skill: "med-topic-gap-finder · med-sample-size-psm",
+          rule: "红线：预测模型需满足 EPV ≥ 10；伦理批件号须由医院伦理委员会正式出具。"
+        },
+        {
+          id: "P05",
+          title: "数据脱敏与质控清洗",
+          desc: "本地去除全部个人身份信息（PII），核查缺失率、重复 ID、极端值与单位统一。",
+          deliverable: "qc-report.md / data-manifest.csv",
+          skill: "med-table1-baseline",
+          rule: "红线：严禁上传含姓名/住院号/身份证号的原始病历；剔除样本须留痕入流程图。"
+        },
+        {
+          id: "P06",
+          title: "执行专业统计/生信分析",
+          desc: "按计划运行基线比较、KM/Cox 生存分析、预测模型、Meta 分析或差异表达分析。",
+          deliverable: "analysis-results/ · 核心统计表",
+          skill: "med-table1-baseline · med-survival-km-cox · med-clinical-prediction-roc · med-bulk-rna-diff · med-meta-prisma",
+          rule: "红线：偏态指标禁用均数±标准差；Cox 必检 PH 假定；验证集指标须独立报告。"
+        },
+        {
+          id: "P07",
+          title: "稳健性验证与偏倚审查",
+          desc: "开展倾向性评分匹配（PSM）、敏感性分析、亚组交互检验与混杂/时间偏倚排查。",
+          deliverable: "validation-report.md",
+          skill: "med-sample-size-psm · med-survival-km-cox · med-clinical-prediction-roc",
+          rule: "红线：内部交叉验证不得写成外部验证；阴性或不一致亚组结果须如实报告。"
+        },
+        {
+          id: "P08",
+          title: "冻结结果与出版级出图",
+          desc: "锁定最终统计版本，导出 300 DPI 色盲友好图表并建立正文-图表数值溯源台账。",
+          deliverable: "final-figures/ · results-trace.csv",
+          skill: "med-pub-figure-polish",
+          rule: "红线：图表定稿后严禁人工涂改数据点或 P 值；正文与图表分母（n/N）须 100% 一致。"
+        },
+        {
+          id: "P09",
+          title: "论文撰写与引文核对",
+          desc: "按 IMRaD / CARE / PRISMA 结构撰写初稿，全部数值严格溯源至冻结台账。",
+          deliverable: "manuscript-draft.md / references.bib",
+          skill: "med-care-case-report · med-meta-prisma · med-manuscript-self-review",
+          rule: "红线：严禁编造参考文献；讨论部分须诚实说明单中心、回顾性等方法学局限。"
+        },
+        {
+          id: "P10",
+          title: "内部模拟审稿与复算",
+          desc: "对照国际报告清单模拟严苛审稿人审查，复算关键统计量并记录逐条修订日志。",
+          deliverable: "internal-review.md / revision-log.md",
+          skill: "med-manuscript-self-review · med-rebuttal-response",
+          rule: "红线：发现影响结论的统计瑕疵须回到 P06/P07 重算，严禁用文字话术掩盖硬伤。"
+        },
+        {
+          id: "P11",
+          title: "选刊适配与投稿材料打包",
+          desc: "核对目标期刊当年最新作者须知，补齐伦理声明、利益冲突、数据共享与清单附件。",
+          deliverable: "submission-checklist.md / Cover_Letter.md",
+          skill: "med-manuscript-self-review",
+          rule: "红线：按期刊政策如实披露辅助工具使用情况，AI 工具不得列为共同作者。"
+        },
+        {
+          id: "P12",
+          title: "作者核准与正式投稿回执",
+          desc: "全体作者确认最终稿，由通讯作者登录系统正式提交并归档真实稿号（Manuscript ID）。",
+          deliverable: "submission-receipt（真实稿号存档）",
+          skill: "med-manuscript-self-review · med-rebuttal-response",
+          rule: "红线：必须由通讯作者或授权研究者本人提交，严禁一稿多投。"
+        }
+      ];
+
+      var GUIDELINES = [
+        {
+          id: "prisma",
+          name: "PRISMA 2020",
+          subtitle: "系统综述与 Meta 分析报告规范（核心 6 项）",
+          items: [
+            { title: "1. 方案预注册（PROSPERO / OSF）", detail: "明确报告注册号及任何方案偏离说明（Item 24）。" },
+            { title: "2. 全库完整检索式（Full Search Strategy）", detail: "至少提供一个数据库的完整布尔检索式及最终检索日期（Item 7）。" },
+            { title: "3. PRISMA 2020 标准流程图", detail: "精确交代去重、初筛、全文复筛、排除原因及最终纳入文献数（Item 16）。" },
+            { title: "4. 纳入研究偏倚风险评估", detail: "使用 RoB 2 / ROBINS-I / NOS 等工具双人独立评价并报告结果（Item 11, 18）。" },
+            { title: "5. 异质性探索与敏感性分析", detail: "报告 I² / τ²、亚组分析或 Meta 回归及留一法稳健性检验（Item 13e–f, 20c–d）。" },
+            { title: "6. 发表偏倚与证据确定性（GRADE）", detail: "纳入 ≥10 项研究时绘制漏斗图并行 Egger 检验，必要时报告 GRADE 评级（Item 14, 15, 22）。" }
+          ]
+        },
+        {
+          id: "tripod",
+          name: "TRIPOD+AI",
+          subtitle: "基于回归或机器学习的临床预测模型报告规范（核心 6 项）",
+          items: [
+            { title: "1. 研究设计与数据来源透明", detail: "清晰界定队列来源、时间窗、入排标准及预测指标采集时点（无未来信息泄露）。" },
+            { title: "2. 样本量与事件数（EPV）依据", detail: "报告阳性事件数与候选变量比值（EPV），说明训练/验证集划分逻辑。" },
+            { title: "3. 缺失数据机制与处理", detail: "报告各变量缺失率，避免仅用完整病例分析导致偏倚，交代多重插补细节。" },
+            { title: "4. 区分度 + 校准度 + 临床效用", detail: "不仅报告 ROC/AUC，还须报告校准曲线（斜率/截距）及 DCA 决策曲线。" },
+            { title: "5. 模型过拟合控制与内部/外部验证", detail: "报告 Bootstrap 或交叉验证校正后性能；多中心/时间外推验证须独立呈现。" },
+            { title: "6. 模型可复现发布形式", detail: "提供完整回归公式、权重系数、风险分层阈值或公开可验证的计算参数。" }
+          ]
+        },
+        {
+          id: "claim",
+          name: "CLAIM 2024",
+          subtitle: "医学影像人工智能研究报告清单（核心 6 项）",
+          items: [
+            { title: "1. 患者级严格数据划分（Patient-level Split）", detail: "确保同一患者的多张影像/多期相不会同时出现在训练集与测试集中。" },
+            { title: "2. 影像采集设备与协议异质性", detail: "交代设备厂商、场强/层厚、重建核等扫描参数及跨中心域偏移情况。" },
+            { title: "3. 参考标准（Reference Standard）定义", detail: "明确金标准（病理/多学科共识/随访）与标注者间一致性（Kappa / ICC）。" },
+            { title: "4. 图像预处理与去标识化规范", detail: "说明 DICOM 脱敏、窗宽窗位、重采样、归一化及 ROI 勾画复现性。" },
+            { title: "5. 基准对照与增量价值评估", detail: "与临床医生基线判读或传统影像评分对比，报告敏感度、特异度及不确定区间。" },
+            { title: "6. 失败案例分析与可解释性边界", detail: "展示典型误判影像并分析原因，避免过度解读热力图（Grad-CAM）因果性。" }
+          ]
+        },
+        {
+          id: "strobe_mr",
+          name: "STROBE-MR",
+          subtitle: "孟德尔随机化（Mendelian Randomization）观察性研究规范（核心 6 项）",
+          items: [
+            { title: "1. 三大核心工具变量假设论证", detail: "逐一验证关联性（F > 10）、独立性及排他性限制（无水平多效性）。" },
+            { title: "2. GWAS 汇总数据来源与样本重叠", detail: "写明暴露与结局 GWAS 的人群祖源、样本量及是否存在样本重叠（Sample Overlap）。" },
+            { title: "3. 工具变量筛选与连锁不平衡去除", detail: "报告 P 值阈值、clumping 参数（r² 与 kb 窗口）及回文 SNP（Palindromic）处理。" },
+            { title: "4. 主方法与多效性敏感性分析", detail: "以 IVW 为主并联合 MR-Egger、加权中位数、MR-PRESSO 及留一法交叉验证。" },
+            { title: "5. 方向性与反向因果检验", detail: "执行 Steiger 方向性检验或双向 MR，排除结局对暴露的反向因果影响。" },
+            { title: "6. 临床生物学解释克制", detail: "明确 MR 估计的是终生遗传易感性效应，不直接等同于短期临床药物干预效果。" }
+          ]
+        },
+        {
+          id: "probast",
+          name: "PROBAST+AI",
+          subtitle: "预测模型偏倚风险（RoB）与临床适用性评估工具（核心 6 项）",
+          items: [
+            { title: "1. 研究对象领域（Participants）", detail: "纳入来源是否代表目标临床人群，是否存在不合理排除重症或难治病例。" },
+            { title: "2. 预测因子领域（Predictors）", detail: "所有预测因子是否均在结局发生前可获取，测量方法是否在临床场景一致。" },
+            { title: "3. 结局定义领域（Outcome）", detail: "结局判定是否独立于预测因子（盲法），是否采用公认统一诊断标准。" },
+            { title: "4. 统计分析与样本量领域（Analysis）", detail: "是否避免单因素初筛变量、连续变量粗暴二分类化及忽视删失/竞争风险。" },
+            { title: "5. 数据泄露与调参合规性", detail: "特征选择、标准化、SMOTE 过采样与阈值确定是否严格限定在训练集折内。" },
+            { title: "6. 临床适用性（Applicability）判定", detail: "目标人群、应用场景与核心终点是否与临床拟解决的实际问题高度匹配。" }
+          ]
+        }
+      ];
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { sop: {}, guide: {} };
+          var parsed = JSON.parse(raw);
+          return {
+            sop: parsed && parsed.sop ? parsed.sop : {},
+            guide: parsed && parsed.guide ? parsed.guide : {}
+          };
+        } catch (e) {
+          return { sop: {}, guide: {} };
+        }
+      }
+
+      function saveState(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota or sandbox errors cleanly
+        }
+      }
+
+      var state = loadState();
+
+      function updateCounters() {
+        var sopDone = 0;
+        for (var i = 0; i < SOP_STAGES.length; i++) {
+          if (state.sop[SOP_STAGES[i].id]) sopDone++;
+        }
+        document.getElementById("sop-count").textContent = sopDone + " / " + SOP_STAGES.length;
+
+        var totalGuide = 0;
+        var doneGuide = 0;
+        for (var g = 0; g < GUIDELINES.length; g++) {
+          var gl = GUIDELINES[g];
+          var glDone = 0;
+          for (var k = 0; k < gl.items.length; k++) {
+            totalGuide++;
+            var key = gl.id + "_" + k;
+            if (state.guide[key]) {
+              glDone++;
+              doneGuide++;
+            }
+          }
+          var countEl = document.getElementById("count-" + gl.id);
+          if (countEl) {
+            countEl.textContent = glDone + " / " + gl.items.length;
+          }
+        }
+        document.getElementById("guide-count").textContent = doneGuide + " / " + totalGuide;
+      }
+
+      function renderSOP() {
+        var container = document.getElementById("sop-grid");
+        container.innerHTML = "";
+        for (var i = 0; i < SOP_STAGES.length; i++) {
+          (function (stage) {
+            var checked = !!state.sop[stage.id];
+            var card = document.createElement("article");
+            card.className = "sop-card" + (checked ? " is-checked" : "");
+            card.setAttribute("data-stage", stage.id);
+
+            var top = document.createElement("div");
+            top.className = "sop-top";
+
+            var badge = document.createElement("span");
+            badge.className = "sop-badge";
+            badge.textContent = stage.id;
+
+            var title = document.createElement("h3");
+            title.className = "sop-title";
+            title.textContent = stage.title;
+
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.className = "check-box";
+            cb.checked = checked;
+            cb.setAttribute("aria-label", stage.id + " " + stage.title);
+
+            top.appendChild(badge);
+            top.appendChild(title);
+            top.appendChild(cb);
+
+            var desc = document.createElement("p");
+            desc.className = "sop-desc";
+            desc.textContent = stage.desc;
+
+            var meta = document.createElement("div");
+            meta.className = "sop-meta";
+            meta.innerHTML =
+              "<div><strong>交付物：</strong><code>" + stage.deliverable + "</code></div>" +
+              "<div><strong>对应技能：</strong><code>" + stage.skill + "</code></div>";
+
+            var rule = document.createElement("p");
+            rule.className = "sop-rule";
+            rule.textContent = stage.rule;
+
+            card.appendChild(top);
+            card.appendChild(desc);
+            card.appendChild(meta);
+            card.appendChild(rule);
+
+            function toggle(nextVal) {
+              state.sop[stage.id] = nextVal;
+              cb.checked = nextVal;
+              card.classList.toggle("is-checked", nextVal);
+              saveState(state);
+              updateCounters();
+            }
+
+            cb.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              toggle(cb.checked);
+            });
+
+            card.addEventListener("click", function () {
+              toggle(!cb.checked);
+            });
+
+            container.appendChild(card);
+          })(SOP_STAGES[i]);
+        }
+      }
+
+      function renderGuidelines() {
+        var stack = document.getElementById("guideline-stack");
+        stack.innerHTML = "";
+
+        for (var g = 0; g < GUIDELINES.length; g++) {
+          (function (gl) {
+            var card = document.createElement("article");
+            card.className = "guideline-card";
+
+            var header = document.createElement("div");
+            header.className = "guideline-header";
+
+            var titleGroup = document.createElement("div");
+            titleGroup.className = "guideline-title-group";
+            var h3 = document.createElement("h3");
+            h3.textContent = gl.name;
+            var sub = document.createElement("span");
+            sub.textContent = gl.subtitle;
+            titleGroup.appendChild(h3);
+            titleGroup.appendChild(sub);
+
+            var controls = document.createElement("div");
+            controls.className = "guideline-controls";
+            var countSpan = document.createElement("span");
+            countSpan.className = "guideline-count";
+            countSpan.id = "count-" + gl.id;
+            countSpan.textContent = "0 / " + gl.items.length;
+
+            var resetBtn = document.createElement("button");
+            resetBtn.type = "button";
+            resetBtn.className = "btn btn-ghost btn-reset-group";
+            resetBtn.textContent = "重置本表";
+            resetBtn.addEventListener("click", function () {
+              for (var k = 0; k < gl.items.length; k++) {
+                delete state.guide[gl.id + "_" + k];
+              }
+              saveState(state);
+              renderGuidelines();
+              updateCounters();
+            });
+
+            controls.appendChild(countSpan);
+            controls.appendChild(resetBtn);
+            header.appendChild(titleGroup);
+            header.appendChild(controls);
+
+            var list = document.createElement("ul");
+            list.className = "checklist-items";
+
+            for (var i = 0; i < gl.items.length; i++) {
+              (function (idx, item) {
+                var key = gl.id + "_" + idx;
+                var checked = !!state.guide[key];
+
+                var li = document.createElement("li");
+                li.className = "checklist-item" + (checked ? " is-checked" : "");
+
+                var cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.className = "check-box";
+                cb.checked = checked;
+                cb.setAttribute("aria-label", gl.name + " " + item.title);
+
+                var body = document.createElement("div");
+                body.className = "item-body";
+                var t = document.createElement("span");
+                t.className = "item-title";
+                t.textContent = item.title;
+                var d = document.createElement("span");
+                d.className = "item-detail";
+                d.textContent = item.detail;
+                body.appendChild(t);
+                body.appendChild(d);
+
+                li.appendChild(cb);
+                li.appendChild(body);
+
+                function toggle(nextVal) {
+                  state.guide[key] = nextVal;
+                  cb.checked = nextVal;
+                  li.classList.toggle("is-checked", nextVal);
+                  saveState(state);
+                  updateCounters();
+                }
+
+                cb.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
+                  toggle(cb.checked);
+                });
+
+                li.addEventListener("click", function () {
+                  toggle(!cb.checked);
+                });
+
+                list.appendChild(li);
+              })(i, gl.items[i]);
+            }
+
+            card.appendChild(header);
+            card.appendChild(list);
+            stack.appendChild(card);
+          })(GUIDELINES[g]);
+        }
+      }
+
+      document.getElementById("reset-all-btn").addEventListener("click", function () {
+        state = { sop: {}, guide: {} };
+        saveState(state);
+        renderSOP();
+        renderGuidelines();
+        updateCounters();
+      });
+
+      renderSOP();
+      renderGuidelines();
+      updateCounters();
+    })();
+  </script>
+</body>
+</html>

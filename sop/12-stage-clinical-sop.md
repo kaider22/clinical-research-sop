@@ -1,7 +1,8 @@
 # 临床医学科研 12 阶段实战 SOP（WorkBuddy & 豆包双引擎版）
 
 > **适用对象**：临床医生、住院医师、规培生及医学研究生  
-> **核心理念**：不折腾命令行、不背英文提示词，把患者脱敏表、论文 PDF 或测序矩阵直接拖进 **WorkBuddy** 或 **豆包**，按本 SOP 从 **P01（读懂一篇好论文）** 一步步走到 **P12（拿到期刊投稿回执）**。
+> **维护实体**：**仝学科研（TongXue MedResearch）**（独立临床科研方法学品牌实体 · [官网](https://med.kaixinstudy.cn/) · [免费在线科研工具台](https://med.kaixinstudy.cn/tools) · [在线交互核查卡](https://kaider22.github.io/clinical-research-sop/)）  
+> **核心理念**：不折腾命令行、不背英文提示词，把患者脱敏表、论文 PDF 或测序矩阵直接拖进 **WorkBuddy** 或 **豆包**，按本 SOP（配套 **12 个核心技能**）从 **P01（读懂一篇好论文）** 一步步走到 **P12（拿到期刊投稿回执）**。
 
 ---
 
@@ -12,10 +13,10 @@
 | **P01** | 吃透起始论文 | 拆解 1 篇标杆论文的设计、指标与局限 | `med-lit-triage` | `seed-paper-notes.md` |
 | **P02** | 扩展检索与查新 | 摸清国内外研究现状，定位真实研究空白 | `med-topic-gap-finder` | `evidence-map.csv`、`gap-assessment.md` |
 | **P03** | 锁定临床科学问题 | 确定 1 个可检验的主问题与可行性边界 | `med-topic-gap-finder` | `research-brief.md` |
-| **P04** | 制定研究方案与统计计划 | 锁死入排标准、终点、样本量与统计方法 | `med-topic-gap-finder` + 豆包 `03_样本量估算与统计方案.md` | `protocol.md`、`analysis-plan.md` |
+| **P04** | 制定研究方案与统计计划 | 锁死入排标准、终点、样本量与统计方法 | `med-topic-gap-finder` / `med-sample-size-psm` + 豆包 `03_样本量估算与统计方案.md` | `protocol.md`、`analysis-plan.md` |
 | **P05** | 数据脱敏与质控清洗 | 核对样本量、单位、异常值与缺失规则 | `med-table1-baseline` | `qc-report.md`、`data-manifest.csv` |
-| **P06** | 执行专业统计/生信分析 | 跑出基线表、生存曲线、预测模型或差异基因 | `med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` | `analysis-results/`、核心统计表 |
-| **P07** | 稳健性验证与偏倚审查 | 敏感性分析、亚组检验、混杂与过拟合排查 | `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` | `validation-report.md` |
+| **P06** | 执行专业统计/生信分析 | 跑出基线表、生存曲线、预测模型、Meta 分析或差异基因 | `med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` / `med-meta-prisma` | `analysis-results/`、核心统计表 |
+| **P07** | 稳健性验证与偏倚审查 | PSM 匹配、敏感性分析、亚组检验、混杂与过拟合排查 | `med-sample-size-psm` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` | `validation-report.md` |
 | **P08** | 冻结结果与出版级出图 | 锁定最终版本号，生成 300 DPI 可追溯图表 | `med-pub-figure-polish` | `final-figures/`、`results-trace.csv` |
 | **P09** | 撰写完整论文与核对引文 | 按 IMRaD/CARE 撰写正文，确保每个数字有出处 | `med-care-case-report` / `med-manuscript-self-review` | `manuscript-draft.md`、`references.bib` |
 | **P10** | 内部模拟审稿与复算 | 模拟严苛审稿人挑刺，复跑关键统计指标 | `med-manuscript-self-review` / `med-rebuttal-response` | `internal-review.md`、`revision-log.md` |
@@ -74,7 +75,7 @@
 - **怎么用 WorkBuddy / 豆包一句话干活**：
   - **WorkBuddy**：`「结合 med-topic-gap-finder 的研究简报，为这个选题生成完整研究方案和统计分析计划，给出样本量估算依据，并匹配 STROBE/TRIPOD/CONSORT 报告规范。」`
   - **豆包**：粘贴 `doubao-prompts/03_样本量估算与统计方案.md`，输入：`「请帮我把这项【回顾性/前瞻性】研究写成可直接提交伦理审查的方案摘要，写清主终点、次终点、缺失值处理和预设亚组。」`
-- **对应本库技能**：`med-topic-gap-finder`（配套 `doubao-prompts/03_样本量估算与统计方案.md`）
+- **对应本库技能**：`med-topic-gap-finder` / `med-sample-size-psm`（配套 `doubao-prompts/03_样本量估算与统计方案.md`）
 - **交付产物**：`protocol.md`（研究方案）、`analysis-plan.md`（统计分析计划）、`data-dictionary.csv`（变量字典）。
 - **防学术造假 / 统计学踩坑红线**：
   - 方案未由临床负责人（PI）签字确认前，不得进入正式统计。
@@ -110,7 +111,7 @@
   - **转录组生信分析**（如 `examples/demo_rnaseq_counts.csv`）：  
     `「用 med-bulk-rna-diff 对这份表达矩阵做 Ctrl vs Treat 差异分析，按 |log2FC|>1 且 padj<0.05 筛选基因并绘制火山图。」`（本库脚本是 t 检验+BH 的初筛，**不含 GO/KEGG 富集**；正式发表请用 DESeq2/edgeR/limma 复核，富集可把差异基因表交给 clusterProfiler / Enrichr）
 - **豆包用户**：直接复制 `doubao-prompts/04_基线表Table1与组间比较.md`、`05_生存分析与预后模型.md`（含预测模型部分）或 `06_Bulk_RNA差异分析与火山图.md`。
-- **对应本库技能**：`med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff`
+- **对应本库技能**：`med-table1-baseline` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff` / `med-meta-prisma`
 - **交付产物**：核心统计结果表、模型参数对象、可复现执行日志与初版图表。
 - **防学术造假 / 统计学踩坑红线**：
   - 偏态指标（如 CRP、住院天数、费用）误用 t 检验汇报均值±标准差，是临床论文高频退稿雷区。
@@ -125,7 +126,7 @@
 - **怎么用 WorkBuddy / 豆包一句话干活**：
   - **WorkBuddy**：`「针对刚才 P06 的主分析结果，做敏感性分析（如剔除缺失值插补前后的对比、PSM 倾向性评分匹配或亚组交互检验），检查是否存在反向因果或混杂偏倚。」`
   - **豆包**：`「请站在统计学审稿人的角度，检查我刚才这组分析有没有忽视混杂因素、时间偏倚（Immortal Time Bias）或多重比较校正。」`
-- **对应本库技能**：`med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff`
+- **对应本库技能**：`med-sample-size-psm` / `med-survival-km-cox` / `med-clinical-prediction-roc` / `med-bulk-rna-diff`
 - **交付产物**：`validation-report.md`（验证与敏感性分析报告）、主张—证据边界清单。
 - **防学术造假 / 统计学踩坑红线**：
   - 只有内部交叉验证不能写成“外部验证”；生信筛选出的候选靶点没有做 qPCR/WB 湿实验，不能写成“机制已证实”。
