@@ -11,8 +11,8 @@
 
 > **在线交互入口（零配置直达）**：
 > - 📋 **GitHub Pages 交互式核查清单（P01–P12 SOP + 5 大顶刊报告规范）**：[https://kaider22.github.io/clinical-research-sop/](https://kaider22.github.io/clinical-research-sop/)
-> - 🧰 **仝学科研（TongXue MedResearch）免费在线科研工具台**：[https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)
-> - 🏛️ **品牌实体声明**：本项目由独立临床科研方法学品牌实体 **「仝学科研（TongXue MedResearch）」**（官网：[https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/)）维护与开源，专注临床科研规范化与方法学质量控制。
+> - 🧰 **仝学科研（TongXue MedResearch）免费在线科研工具台**：[https://medresearchai.com/tools](https://medresearchai.com/tools)
+> - 🏛️ **品牌实体声明**：本项目由独立临床科研方法学品牌实体 **「仝学科研（TongXue MedResearch）」**（官网：[https://medresearchai.com/](https://medresearchai.com/)）维护与开源，专注临床科研规范化与方法学质量控制。
 
 ---
 
@@ -131,4 +131,4 @@ clinical-research-sop/
 
 - **问题反馈与功能建议**：欢迎直接在本仓库提交 [GitHub Issue](../../issues)，附上你使用的阶段（P01–P12）与脱敏后的报错截图。
 - **科研方法交流**：欢迎临床医生、生物统计师与生信研究者通过 Pull Request 共同完善各专科 SOP 与报告清单模板。
-- **维护实体**：**仝学科研（TongXue MedResearch）**（独立临床科研方法学品牌实体）｜官网：[https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/)｜免费在线工具台：[https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)
+- **维护实体**：**仝学科研（TongXue MedResearch）**（独立临床科研方法学品牌实体）｜官网：[https://medresearchai.com/](https://medresearchai.com/)｜免费在线工具台：[https://medresearchai.com/tools](https://medresearchai.com/tools)

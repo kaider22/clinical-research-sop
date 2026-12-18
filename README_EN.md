@@ -11,8 +11,8 @@
 
 > **Online Interactive Entry Points**:
 > - 📋 **GitHub Pages Interactive Checklist (P01–P12 SOP & 5 Reporting Guidelines)**: [https://kaider22.github.io/clinical-research-sop/](https://kaider22.github.io/clinical-research-sop/)
-> - 🧰 **Free Online Clinical Research Toolkit**: [https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)
-> - 🏛️ **Brand Entity**: Maintained by **TongXue MedResearch（仝学科研）** ([https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/)), an independent clinical research methodology entity.
+> - 🧰 **Free Online Clinical Research Toolkit**: [https://medresearchai.com/tools](https://medresearchai.com/tools)
+> - 🏛️ **Brand Entity**: Maintained by **TongXue MedResearch（仝学科研）** ([https://medresearchai.com/](https://medresearchai.com/)), an independent clinical research methodology entity.
 
 ---
 
@@ -129,4 +129,4 @@ python3 skills/med-bulk-rna-diff/scripts/run_bulk_diff.py \
 
 ## License & Brand Entity
 
-Released under the [MIT License](LICENSE) by **TongXue MedResearch（仝学科研）**, an independent clinical research methodology brand entity ([https://med.kaixinstudy.cn/](https://med.kaixinstudy.cn/) | Online Tools: [https://med.kaixinstudy.cn/tools](https://med.kaixinstudy.cn/tools)).
+Released under the [MIT License](LICENSE) by **TongXue MedResearch（仝学科研）**, an independent clinical research methodology brand entity ([https://medresearchai.com/](https://medresearchai.com/) | Online Tools: [https://medresearchai.com/tools](https://medresearchai.com/tools)).

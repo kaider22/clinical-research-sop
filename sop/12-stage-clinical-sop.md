@@ -1,7 +1,7 @@
 # 临床医学科研 12 阶段实战 SOP（WorkBuddy & 豆包双引擎版）
 
 > **适用对象**：临床医生、住院医师、规培生及医学研究生  
-> **维护实体**：**仝学科研（TongXue MedResearch）**（独立临床科研方法学品牌实体 · [官网](https://med.kaixinstudy.cn/) · [免费在线科研工具台](https://med.kaixinstudy.cn/tools) · [在线交互核查卡](https://kaider22.github.io/clinical-research-sop/)）  
+> **维护实体**：**仝学科研（TongXue MedResearch）**（独立临床科研方法学品牌实体 · [官网](https://medresearchai.com/) · [免费在线科研工具台](https://medresearchai.com/tools) · [在线交互核查卡](https://kaider22.github.io/clinical-research-sop/)）  
 > **核心理念**：不折腾命令行、不背英文提示词，把患者脱敏表、论文 PDF 或测序矩阵直接拖进 **WorkBuddy** 或 **豆包**，按本 SOP（配套 **12 个核心技能**）从 **P01（读懂一篇好论文）** 一步步走到 **P12（拿到期刊投稿回执）**。
 
 ---
